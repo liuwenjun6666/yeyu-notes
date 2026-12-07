@@ -103,9 +103,12 @@ def main():
         try:
             client = Client(base)
             for _ in range(60):
-                status, payload, _ = client.request("/api/setup-status")
-                if status == 200:
-                    break
+                try:
+                    status, payload, _ = client.request("/api/setup-status")
+                    if status == 200:
+                        break
+                except urllib.error.URLError:
+                    pass
                 time.sleep(0.1)
             else:
                 raise RuntimeError("server did not start")
