@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#132238">
+  <meta name="description" content="页屿笔记：写作、整理与导出你的私人笔记。">
+  <title>页屿笔记 · 让想法有处安放</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <section class="auth-scene" id="auth-scene">
+    <div class="auth-art">
+      <div class="art-grid" aria-hidden="true"></div>
+      <a class="art-brand" href="/" aria-label="页屿笔记">
+        <span class="logo-tiles" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>页屿笔记<small>YEYU NOTES</small></span>
+      </a>
+      <div class="art-copy">
+        <p class="overline">A PLACE FOR EVERY THOUGHT</p>
+        <h1>想法很轻，<br>值得被好好<span>接住。</span></h1>
+        <p>写下、整理、附上资料，再把一页笔记变成可以带走的文档。</p>
+      </div>
+      <div class="art-notes" aria-hidden="true">
+        <div class="art-note note-blue">
+          <span>01 / IDEA</span>
+          <strong>Observe<br>before you<br>conclude.</strong>
+          <i></i><i></i><i></i>
+        </div>
+        <div class="art-note note-yellow">
+          <span>TODAY</span>
+          <b>记下正在发生的事</b>
+          <ul><li></li><li></li><li></li></ul>
+        </div>
+        <div class="art-sticker">WRITE<br>IT DOWN</div>
+        <div class="scribble">↗</div>
+      </div>
+      <footer class="art-footer">
+        <span>WRITE</span><i></i><span>KEEP</span><i></i><span>EXPORT</span>
+      </footer>
+    </div>
+
+    <div class="auth-side">
+      <div class="auth-mobile-brand">
+        <span class="logo-tiles"><i></i><i></i><i></i><i></i></span>
+        <span>页屿笔记<small>YEYU NOTES</small></span>
+      </div>
+      <div class="auth-card" id="auth-card">
+        <div class="auth-loader" id="auth-loader">
+          <span class="spinner"></span>
+          <p>正在打开你的笔记空间</p>
+        </div>
+
+        <form id="setup-form" class="auth-form hidden" autocomplete="on">
+          <p class="overline coral">FIRST THINGS FIRST</p>
+          <h2>创建你的<br>私人笔记空间</h2>
+          <p class="auth-intro">这是第一次启动。设置一个只属于你的账号，之后每次打开都需要登录。</p>
+          <label class="input-field">
+            <span>你的称呼</span>
+            <input type="text" name="name" placeholder="例如：小林" maxlength="80" autocomplete="name" required>
+          </label>
+          <label class="input-field">
+            <span>登录邮箱</span>
+            <input type="email" name="email" placeholder="you@example.com" autocomplete="username" required>
+          </label>
+          <label class="input-field">
+            <span>设置密码</span>
+            <input type="password" name="password" placeholder="至少 8 个字符" minlength="8" autocomplete="new-password" required>
+          </label>
+          <button class="primary-button" type="submit">
+            开始使用
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M14 7l5 5-5 5"/></svg>
+          </button>
+          <p class="form-error" id="setup-error" role="alert"></p>
+        </form>
+
+        <form id="login-form" class="auth-form hidden" autocomplete="on">
+          <p class="overline coral">WELCOME BACK</p>
+          <h2>继续写下<br>今天的一页</h2>
+          <p class="auth-intro">你的笔记、附件和想法都安静地保存在这里。</p>
+          <label class="input-field">
+            <span>登录邮箱</span>
+            <input type="email" name="email" placeholder="you@example.com" autocomplete="username" required>
+          </label>
+          <label class="input-field">
+            <span>密码</span>
+            <input type="password" name="password" placeholder="输入密码" autocomplete="current-password" required>
+          </label>
+          <button class="primary-button" type="submit">
+            进入笔记
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M14 7l5 5-5 5"/></svg>
+          </button>
+          <p class="form-error" id="login-error" role="alert"></p>
+        </form>
+      </div>
+      <p class="auth-footnote">PRIVATE BY DEFAULT · MADE FOR THOUGHTS</p>
+    </div>
+  </section>
+
+  <div class="app hidden" id="app">
+    <aside class="rail">
+      <a class="rail-brand" href="#" data-view="notes" aria-label="页屿笔记">
+        <span class="logo-tiles"><i></i><i></i><i></i><i></i></span>
+      </a>
+      <nav class="rail-nav" aria-label="主导航">
+        <button class="rail-button active" type="button" data-view="notes" aria-label="笔记">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3h9l4 4v14H6V3Z"/><path d="M15 3v5h4M9 12h7M9 16h5"/></svg>
+          <span>笔记</span>
+        </button>
+        <button class="rail-button" type="button" data-view="files" aria-label="文件">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h7l2 2h9v10H3V7Z"/><path d="M3 11h18"/></svg>
+          <span>文件</span>
+        </button>
+        <button class="rail-button" type="button" data-view="favorites" aria-label="收藏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 2.7 5.5 6 .9-4.3 4.2 1 6L12 16.8l-5.4 2.8 1-6-4.3-4.2 6-.9L12 3Z"/></svg>
+          <span>收藏</span>
+        </button>
+      </nav>
+      <div class="rail-bottom">
+        <button class="rail-button" type="button" id="account-button" aria-label="账号">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          <span>账号</span>
+        </button>
+        <button class="rail-button" type="button" id="logout-button" aria-label="退出">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 17l5-5-5-5M15 12H3M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/></svg>
+          <span>退出</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="top-header">
+        <div class="page-identity">
+          <p class="overline" id="page-kicker">YOUR NOTEBOOK</p>
+          <h1 id="page-title">我的笔记</h1>
+        </div>
+        <div class="header-tools">
+          <label class="global-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input type="search" id="global-search" placeholder="搜索笔记" autocomplete="off">
+            <kbd>⌘ K</kbd>
+          </label>
+          <button class="secondary-button" type="button" id="header-upload">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>
+            上传文件
+          </button>
+          <button class="primary-button compact" type="button" id="new-note-button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+            新建笔记
+          </button>
+        </div>
+      </header>
+
+      <section class="view" id="view-root" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <input type="file" id="hidden-upload" class="hidden"
+    accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.md,.rtf,.odt,.odp,.ods,.csv,.epub,.png,.jpg,.jpeg,.gif,.webp,.bmp,.svg,.zip">
+  <div class="modal-root" id="modal-root" aria-live="assertive"></div>
+  <div class="toast-root" id="toast-root" aria-live="assertive"></div>
+  <div class="screen-loader hidden" id="screen-loader">
+    <span class="spinner"></span>
+    <p>正在保存</p>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

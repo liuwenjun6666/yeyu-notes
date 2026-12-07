@@ -1,0 +1,20 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.9"
+      - name: Compile Python
+        run: python -m py_compile server.py export_utils.py tests/smoke_test.py
+      - name: Run end-to-end smoke test
+        env:
+          YEYU_TEST_SKIP_PDF: "1"
+        run: python tests/smoke_test.py
